@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>△▽△▽△▽ 404</title>
+<style>
+/* Windows95 픽셀 폰트 */
+@font-face {
+    font-family: "W95";
+    src: url("https://unpkg.com/98.css@0.1.0/dist/fonts/W95FARegular.woff2") format("woff2");
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    background: #001066;
+    color: white;
+    font-family: "W95", monospace;
+    overflow: hidden;
+    image-rendering: pixelated;
+}
+
+.wrap {
+    width: 60%;
+    max-width: 620px;
+    margin-left: 50px;
+    margin-top: 55px;
+}
+
+h1 {
+    font-size: 1.1rem;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+#terminal {
+    white-space: pre-wrap;
+    line-height: 1.32rem;
+}
+
+/* 깜빡이는 커서 */
+#cursor {
+    display: inline-block;
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* CRT 효과 */
+body::after {
+    content:"";
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.04) 0px,
+        transparent 3px
+    );
+    opacity: 0.25;
+    animation: scan 7s linear infinite;
+}
+
+@keyframes scan {
+    0% { opacity: 0.25; }
+    50% { opacity: 0.15; }
+    100% { opacity: 0.25; }
+}
+
+/* 플래시 */
+#flash {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.08s;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>&lt;△▽△▽△▽ 404&gt;</h1>
+    <div id="terminal">
+        <span id="typedText"></span><span id="cursor">┃</span>
+    </div>
+</div>
+<div id="flash"></div>
+
+<script>
+// 본문 + 변환
+let rawText = `
+We expect things to load as they should. We expect systems to function and pages to appear without disruption. Yet when a page refuses to load, the system signals its failure with a 404 error. AVAVAV brings this failure into the fashion system itself. To those who expect perfectly constructed garments and seamless presentations, they answer with a deliberate 404.
+
+The more the world obsesses over error free perfection, the more AVAVAV argues for the opposite. They embrace the crash, the freeze, the missing file. Webpages are supposed to work, just as runways are supposed to be polished, graceful, and controlled. But AVAVAV begins where that expectation breaks. If fashion is meant to load flawlessly, they interrupt the process, stretching the moment of failure instead of hiding it. Bursting seams, torn clothes, slipping shoes, and models falling on the runway all collapse by design. They fall apart on purpose, and they design the failure.
+
+Within every failure, AVAVAV discovers a new form, a new possibility. People call a 404 an error, but AVAVAV sees it as performance. A 404 is no longer an empty, broken page. It becomes the purest language of the chaos they seek. In the instant everyone tries to cover and erase mistakes, they magnify glitches, expand defects, and dismantle what is expected. Out of what was never meant to exist, they create a different kind of beauty.
+
+AVAVAV chooses transparency over polish, chaos over symmetry, truth over beauty. They disturb the orderly, reveal the hidden error, and stretch what the world calls failure. AVAVAV fractures the fashion system itself. A 404 becomes not a warning but a stage, a space for things that fall apart. And in the moment the system misfires, when the structure bends and the frame slips, we glimpse a new possibility emerging through the gap.
+`;
+
+rawText = rawText.replaceAll("AVAVAV", "△▽△▽△▽");
+
+// 문단 랜덤화 (1~5문장, 들쭉날쭉)
+let sentences = rawText.split(/(?<=\.)\s+/);
+let paragraphs = [];
+let idx = 0;
+
+while (idx < sentences.length) {
+    let take = Math.floor(Math.random() * 5) + 1; // 1~5문장 랜덤
+    paragraphs.push(sentences.slice(idx, idx + take).join(" "));
+    idx += take;
+}
+
+// 타이핑용 요소
+let typedText = document.getElementById("typedText");
+let cursor = document.getElementById("cursor");
+
+let pIndex = 0;
+let cIndex = 0;
+
+function type() {
+    if (pIndex >= paragraphs.length) return;
+
+    let para = paragraphs[pIndex];
+
+    if (cIndex < para.length) {
+        typedText.textContent += para.charAt(cIndex);
+        cIndex++;
+
+        // 텍스트가 추가될 때 스크롤
+        window.scrollTo(0, document.body.scrollHeight);
+
+        let speed = Math.random() * (25 - 9) + 9;
+        if (Math.random() < 0.015) speed += 120;
+
+        setTimeout(type, speed);
+    } else {
+        typedText.textContent += "\n\n";
+
+        pIndex++;
+        cIndex = 0;
+
+        // 문단 끝난 후에도 스크롤
+        window.scrollTo(0, document.body.scrollHeight);
+
+        setTimeout(type, 200);
+    }
+}
+
+type();
+
+// 플래시 3회
+let flashes = 0;
+
+function doFlash() {
+    if (flashes >= 3) return;
+    flashes++;
+
+    let f = document.getElementById("flash");
+    f.style.opacity = 1;
+
+    setTimeout(() => {
+        f.style.opacity = 0;
+    }, 70);
+}
+
+function flashLoop() {
+    if (flashes < 3 && Math.random() < 0.002) {
+        doFlash();
+    }
+    requestAnimationFrame(flashLoop);
+}
+
+flashLoop();
+</script>
+</body>
+</html>
